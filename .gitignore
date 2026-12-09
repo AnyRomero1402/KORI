@@ -1,0 +1,54 @@
+.venv/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+paper/_renders/
+.DS_Store
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Archivos privados
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+
+# Configuraciones locales
+.vscode/
+.idea/
+
+# Archivos temporales
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Respaldos
+*_baseline/
+*.zip
+*.bak
+
+# Pesos de modelos fundacionales
+*.safetensors
+*.ckpt
+
+# Resultados de usuarios
+experiments/
+reports/
+
+
+
+*.bbl
