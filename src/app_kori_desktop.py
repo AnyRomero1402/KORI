@@ -18,7 +18,7 @@ from kori_theme import (T, RISK, SERIES, SHAP_POS, SHAP_NEG, HATCH_MPL, LABELS, 
                         PRINT, RISK_PRINT, SHAP_POS_PRINT, SHAP_NEG_PRINT, print_style,
                         gradio_theme, CSS, style_plotly, style_mpl, threshold_line, risk_marker, badge,
                         style_predictions, kpi, empty)
-from kori_studio_lab import FEATURES, NAMES, FOREST, ARTICLE, overview, inspect_feature, fit, explain, shap_values
+from kori_studio_lab import FEATURES, NAMES, FOREST, ARTICLE, HAS_TABPFN, overview, inspect_feature, fit, explain, shap_values
 import kori_figs as KF
 import kori_experimento as EX  # PerformanceVector y comparación de modelos (paso 02)
 from kori_pro_tools import profile, bootstrap, scenario, DESCRIPTIONS
@@ -290,7 +290,7 @@ def build():
                     with gr.Tab('02 Entrenar',id=1):
                         gr.Markdown('## Configurar y evaluar un modelo\nEntrenamiento, calibración y prueba permanecen separados en orden cronológico.',elem_classes='k-lead')
                         fs=gr.CheckboxGroup([(LABELS[f],f) for f in FEATURES],value=FEATURES,label='Variables predictoras',info='PM2.5 queda excluida: es la variable que define la etiqueta.')
-                        model=gr.Dropdown(NAMES,value=NAMES[2],label='Algoritmo',info='Logística: referencia lineal · Árbol: reglas legibles · Random Forest: conjunto de árboles · TabPFN: modelo fundacional tabular (en CPU puede tardar) · Random Forest del artículo: carga el modelo ya entrenado (umbral 0.20) para reproducir las cifras del artículo.')
+                        model=gr.Dropdown([n for n in NAMES if HAS_TABPFN or n!='TabPFN'],value=NAMES[2],label='Algoritmo',info='Logística: referencia lineal · Árbol: reglas legibles · Random Forest: conjunto de árboles · '+('TabPFN: modelo fundacional tabular (en CPU puede tardar) · ' if HAS_TABPFN else 'TabPFN no está instalado (opcional; sus resultados están en results/tabpfn_metricas.json) · ')+'Random Forest del artículo: carga el modelo ya entrenado (umbral 0.20) para reproducir las cifras del artículo.')
                         with gr.Row():
                             trees=gr.Slider(50,300,value=180,step=10,label='Árboles',info='Más árboles = más estable y más lento.')
                             depth=gr.Slider(2,12,value=4,step=1,label='Profundidad',info='Controla la complejidad.')

@@ -31,7 +31,9 @@ from kori_theme import (T, RISK, SERIES, PLOTLY_DIV, label, style_plotly, style_
 
 DAILY=ROOT/'data'/'datos_diarios.csv'
 NAMES=['Regresión logística','Árbol de decisión','Random Forest','TabPFN','Random Forest del artículo (V1)']
-ARTICLE=NAMES[4]  # carga models/bosque.joblib: mismo modelo, variables y umbral que el artículo
+ARTICLE=NAMES[4]
+import importlib.util
+HAS_TABPFN=importlib.util.find_spec('tabpfn') is not None  # opcional: PyTorch, más de 1 GB  # carga models/bosque.joblib: mismo modelo, variables y umbral que el artículo
 FOREST=(NAMES[2],ARTICLE)
 
 def article_model():
@@ -116,7 +118,12 @@ def estimator(name,trees,depth,c,seed):
     if name==NAMES[1]: model=DecisionTreeClassifier(max_depth=int(depth),min_samples_leaf=5,class_weight='balanced',random_state=seed)
     elif name==NAMES[2]: model=RandomForestClassifier(n_estimators=int(trees),max_depth=int(depth),min_samples_leaf=2,class_weight='balanced_subsample',random_state=seed,n_jobs=2)
     else:
-        from tabpfn import TabPFNClassifier
+        if not HAS_TABPFN:
+            raise gr.Error('TabPFN no está instalado (es opcional y pesa más de 1 GB). Sus resultados del artículo están en results/tabpfn_metricas.json. Para la demostración use Random Forest del artículo (V1).')
+        try:
+            from tabpfn import TabPFNClassifier
+        except Exception as e:  # p. ej., Windows bloquea las DLL de PyTorch (Control inteligente de aplicaciones)
+            raise gr.Error(f'TabPFN está instalado pero no se pudo cargar ({type(e).__name__}: {e}). Pruebe: python -c "import torch". Si dice que una directiva de Control de aplicaciones bloqueó el archivo, Windows está bloqueando PyTorch en este equipo.')
         import inspect
         kw={'device':'cpu'}
         if 'random_state' in inspect.signature(TabPFNClassifier).parameters: kw['random_state']=seed
