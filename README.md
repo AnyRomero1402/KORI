@@ -41,8 +41,8 @@ La interfaz principal comienza con una sesión sin entrenar. Los datos, indicado
 El repositorio privado requiere acceso autorizado:
 
 ```powershell
-git clone https://github.com/AnyRomero1402/KORI-XER-Studio.git
-cd KORI-XER-Studio
+git clone https://github.com/AnyRomero1402/KORI.git
+cd KORI
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-exact.txt
 .\.venv\Scripts\python.exe -m pip install -r requirements-tabpfn-optional.txt -c requirements-exact.txt
