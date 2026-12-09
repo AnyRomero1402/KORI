@@ -1,0 +1,14 @@
+feature,SHAP_abs_media,bootstrap_ci2_5,bootstrap_ci97_5,top3_frecuencia
+radiacion_media,0.175417,0.0,0.152313,0.1333
+o3_media,0.090259,0.0,0.33918,0.4
+no2_media,0.054524,0.011671,0.203521,0.8667
+velocidad_viento_media,0.026273,0.0,0.043787,0.0
+direccion_viento_cos,0.0,0.0,0.204529,0.1333
+precipitacion_acumulada,0.0,0.0,0.212262,0.1333
+direccion_viento_sin,0.0,0.0,0.167191,0.2
+presion_media,0.0,0.0,0.111545,0.0667
+rocio_medio,0.0,0.0,0.193341,0.1333
+temperatura_media,0.0,0.0,0.258449,0.4
+humedad_media,0.0,0.0,0.0,0.0
+so2_media,0.0,0.0,0.0,0.0
+co_media,0.0,0.0,0.3181,0.5333

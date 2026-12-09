@@ -1,0 +1,25 @@
+{
+  "features": [
+    "o3_media",
+    "co_media",
+    "no2_media",
+    "so2_media",
+    "temperatura_media",
+    "humedad_media",
+    "rocio_medio",
+    "presion_media",
+    "radiacion_media",
+    "precipitacion_acumulada",
+    "velocidad_viento_media",
+    "direccion_viento_sin",
+    "direccion_viento_cos"
+  ],
+  "threshold": 0.2,
+  "conformal_q": 0.7304141609679873,
+  "threshold_pm25": 15.0,
+  "classes": [
+    "Normal",
+    "Alerta"
+  ],
+  "seed": 42
+}

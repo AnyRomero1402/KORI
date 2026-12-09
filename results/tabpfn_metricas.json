@@ -1,0 +1,74 @@
+{
+  "tabpfn_real_execution": true,
+  "model_version": "10.3.0",
+  "metrics": {
+    "accuracy": 0.9230769230769231,
+    "balanced_accuracy": 0.5,
+    "precision_macro": 0.46153846153846156,
+    "recall_macro": 0.5,
+    "f1_macro": 0.48,
+    "precision_alerta": 0.0,
+    "recall_alerta": 0.0,
+    "f1_alerta": 0.0,
+    "ap_alerta": 0.23225195094760312,
+    "brier": 0.07753393799066544,
+    "clases": {
+      "Normal": {
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1-score": 0.96,
+        "support": 60.0
+      },
+      "Alerta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 5.0
+      }
+    },
+    "confusion": [
+      [
+        60,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "threshold": 0.5
+  },
+  "conformal_quantile": 0.48451220989227295,
+  "conformal_test": {
+    "target": 0.9,
+    "empirical_coverage": 0.9230769230769231,
+    "mean_size": 1.0,
+    "singleton_rate": 1.0,
+    "ambiguous_rate": 0.0,
+    "empty_rate": 0.0,
+    "coverage_normal": 1.0,
+    "coverage_alerta": 0.0
+  },
+  "seed": 42,
+  "params": "TabPFNClassifier(device=cpu), valores predeterminados de la versión registrada",
+  "shap": {
+    "method": "PermutationExplainer",
+    "n_bootstrap": 5,
+    "spearman_mean": 0.8571428571428571,
+    "feature_ranks": [
+      "temperatura_media",
+      "co_media",
+      "radiacion_media",
+      "o3_media",
+      "rocio_medio",
+      "humedad_media",
+      "velocidad_viento_media",
+      "no2_media",
+      "so2_media",
+      "direccion_viento_sin",
+      "precipitacion_acumulada",
+      "presion_media",
+      "direccion_viento_cos"
+    ]
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "dataset": {
+    "original_n": 52560,
+    "days_raw": 365,
+    "days_kept": 321,
+    "days_removed": 44,
+    "risk_days": 23
+  },
+  "year": 2018,
+  "period_start": "2018-01-01",
+  "period_end": "2018-12-31",
+  "pm25_threshold": 15.0,
+  "features": [
+    "o3_media",
+    "co_media",
+    "no2_media",
+    "so2_media",
+    "temperatura_media",
+    "humedad_media",
+    "rocio_medio",
+    "presion_media",
+    "radiacion_media",
+    "precipitacion_acumulada",
+    "velocidad_viento_media",
+    "direccion_viento_sin",
+    "direccion_viento_cos"
+  ],
+  "seed": 42,
+  "split": {
+    "method": "cronológico",
+    "train": {
+      "n": 192,
+      "positive": 11,
+      "dates": [
+        "2018-01-01",
+        "2018-07-23"
+      ]
+    },
+    "cal": {
+      "n": 64,
+      "positive": 7,
+      "dates": [
+        "2018-07-24",
+        "2018-09-25"
+      ]
+    },
+    "test": {
+      "n": 65,
+      "positive": 5,
+      "dates": [
+        "2018-09-26",
+        "2018-12-31"
+      ]
+    }
+  },
+  "metrics": {
+    "mayoria": {
+      "accuracy": 0.9230769230769231,
+      "balanced_accuracy": 0.5,
+      "precision_macro": 0.46153846153846156,
+      "recall_macro": 0.5,
+      "f1_macro": 0.48,
+      "precision_alerta": 0.0,
+      "recall_alerta": 0.0,
+      "f1_alerta": 0.0,
+      "ap_alerta": 0.07692307692307693,
+      "brier": 0.07692307692307693,
+      "clases": {
+        "Normal": {
+          "precision": 0.9230769230769231,
+          "recall": 1.0,
+          "f1-score": 0.96,
+          "support": 60.0
+        },
+        "Alerta": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        }
+      },
+      "confusion": [
+        [
+          60,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "threshold": 0.5
+    },
+    "logistica": {
+      "accuracy": 0.49230769230769234,
+      "balanced_accuracy": 0.725,
+      "precision_macro": 0.5657894736842105,
+      "recall_macro": 0.725,
+      "f1_macro": 0.42662389735364875,
+      "precision_alerta": 0.13157894736842105,
+      "recall_alerta": 1.0,
+      "f1_alerta": 0.23255813953488372,
+      "ap_alerta": 0.26446292446292446,
+      "brier": 0.34729284394842225,
+      "clases": {
+        "Normal": {
+          "precision": 1.0,
+          "recall": 0.45,
+          "f1-score": 0.6206896551724138,
+          "support": 60.0
+        },
+        "Alerta": {
+          "precision": 0.13157894736842105,
+          "recall": 1.0,
+          "f1-score": 0.23255813953488372,
+          "support": 5.0
+        }
+      },
+      "confusion": [
+        [
+          27,
+          33
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "threshold": 0.55,
+      "tuning_ap_cv": 0.3977031519083663,
+      "cv_f2_threshold": 0.42168674698795183,
+      "best_params": {
+        "model__C": 0.1
+      }
+    },
+    "arbol": {
+      "accuracy": 0.7846153846153846,
+      "balanced_accuracy": 0.5166666666666667,
+      "precision_macro": 0.5084175084175084,
+      "recall_macro": 0.5166666666666667,
+      "f1_macro": 0.5010964912280702,
+      "precision_alerta": 0.09090909090909091,
+      "recall_alerta": 0.2,
+      "f1_alerta": 0.125,
+      "ap_alerta": 0.07972027972027973,
+      "brier": 0.15999738337603772,
+      "clases": {
+        "Normal": {
+          "precision": 0.9259259259259259,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8771929824561403,
+          "support": 60.0
+        },
+        "Alerta": {
+          "precision": 0.09090909090909091,
+          "recall": 0.2,
+          "f1-score": 0.125,
+          "support": 5.0
+        }
+      },
+      "confusion": [
+        [
+          50,
+          10
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "threshold": 0.55,
+      "tuning_ap_cv": 0.10606481481481482,
+      "cv_f2_threshold": 0.2976190476190476,
+      "best_params": {
+        "model__max_depth": 3,
+        "model__min_samples_leaf": 12
+      }
+    },
+    "bosque": {
+      "accuracy": 0.7846153846153846,
+      "balanced_accuracy": 0.6083333333333334,
+      "precision_macro": 0.5480769230769231,
+      "recall_macro": 0.6083333333333334,
+      "f1_macro": 0.5486111111111112,
+      "precision_alerta": 0.15384615384615385,
+      "recall_alerta": 0.4,
+      "f1_alerta": 0.2222222222222222,
+      "ap_alerta": 0.15079622132253712,
+      "brier": 0.07992148450707176,
+      "clases": {
+        "Normal": {
+          "precision": 0.9423076923076923,
+          "recall": 0.8166666666666667,
+          "f1-score": 0.875,
+          "support": 60.0
+        },
+        "Alerta": {
+          "precision": 0.15384615384615385,
+          "recall": 0.4,
+          "f1-score": 0.2222222222222222,
+          "support": 5.0
+        }
+      },
+      "confusion": [
+        [
+          49,
+          11
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "threshold": 0.2,
+      "tuning_ap_cv": 0.3648389132727609,
+      "cv_f2_threshold": 0.36231884057971014,
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 2
+      }
+    }
+  },
+  "selected_model": "bosque",
+  "conformal": {
+    "q": 0.7304141609679873,
+    "alpha": 0.1,
+    "test": {
+      "target": 0.9,
+      "empirical_coverage": 0.9384615384615385,
+      "mean_size": 1.0769230769230769,
+      "singleton_rate": 0.9230769230769231,
+      "ambiguous_rate": 0.07692307692307693,
+      "empty_rate": 0.0,
+      "coverage_normal": 1.0,
+      "coverage_alerta": 0.2
+    }
+  },
+  "shap": {
+    "bosque": {
+      "method": "TreeExplainer interventional / probability",
+      "n_bootstrap": 15,
+      "eval_sample": 28,
+      "mean_spearman_rank": 0.6516483516483516,
+      "top5": [
+        {
+          "feature": "radiacion_media",
+          "mean_abs_shap": 0.03717967547815704,
+          "top3_frequency": 0.4666666666666667
+        },
+        {
+          "feature": "co_media",
+          "mean_abs_shap": 0.03594866934446169,
+          "top3_frequency": 0.6666666666666666
+        },
+        {
+          "feature": "o3_media",
+          "mean_abs_shap": 0.032652070436374254,
+          "top3_frequency": 0.7333333333333333
+        },
+        {
+          "feature": "no2_media",
+          "mean_abs_shap": 0.027848133189702855,
+          "top3_frequency": 0.26666666666666666
+        },
+        {
+          "feature": "direccion_viento_cos",
+          "mean_abs_shap": 0.025038986484671812,
+          "top3_frequency": 0.3333333333333333
+        }
+      ]
+    },
+    "arbol": {
+      "method": "TreeExplainer interventional / probability",
+      "n_bootstrap": 15,
+      "eval_sample": 28,
+      "mean_spearman_rank": 0.21280099359778587,
+      "top5": [
+        {
+          "feature": "radiacion_media",
+          "mean_abs_shap": 0.17541736763502871,
+          "top3_frequency": 0.13333333333333333
+        },
+        {
+          "feature": "o3_media",
+          "mean_abs_shap": 0.09025869506876916,
+          "top3_frequency": 0.4
+        },
+        {
+          "feature": "no2_media",
+          "mean_abs_shap": 0.054524325233485015,
+          "top3_frequency": 0.8666666666666667
+        },
+        {
+          "feature": "velocidad_viento_media",
+          "mean_abs_shap": 0.026272839001779045,
+          "top3_frequency": 0.0
+        },
+        {
+          "feature": "direccion_viento_cos",
+          "mean_abs_shap": 0.0,
+          "top3_frequency": 0.13333333333333333
+        }
+      ]
+    }
+  },
+  "uncertainty": {
+    "f1_macro_diff_vs_majority_ci95": [
+      -0.06341021531600588,
+      0.22006300122870892
+    ]
+  },
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  }
+}
